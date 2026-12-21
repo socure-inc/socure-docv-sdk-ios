@@ -26,10 +26,10 @@ Learn how to quickly integrate with the Predictive Document Verification (DocV) 
 
 Before you begin, ensure you have the following: 
 
-- Configure a DocV workflow and decision logic in [RiskOS DocV setup](https://help.socure.com/riskos/docs/docv-riskos-setup). The Evaluation endpoint cannot return a transaction token until DocV is set up in your workflow.
+- Configure a DocV workflow and decision logic in [RiskOS DocV setup](https://help.socure.com/riskos/products/docv-riskos-setup). The Evaluation endpoint cannot return a transaction token until DocV is set up in your workflow.
 - Get a valid API key from the [Developer Workbench > API Keys](https://riskos.socure.com/developers/api-keys) page in RiskOS to authenticate API requests.
 - Get a valid SDK key from the [Developer Workbench > SDK Keys](https://help.socure.com/riskos/docs/integration-guide-authentication) page in RiskOS to initialize and authenticate the DocV iOS SDK.
-- (Optional) Add your IP address to the [allowlist](https://help.socure.com/riskos/docs/ip-filtering) in RiskOS.
+- (Optional) Add your IP address to the [allowlist](https://help.socure.com/riskos/developers/ip-filtering) in RiskOS.
 
 ### iOS SDK integration notes
 
@@ -62,10 +62,10 @@ Send your RiskOS API key as a Bearer token in the `Authorization` header, and sp
 
 | Parameter   | Required | Description                                                                                                                                                                                                                                                                                                                                                     |
 |------------------|--------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `language`       | Optional     | Determines the [language package](https://help.socure.com/riskos/docs/language-options) for the UI text on the Capture App.  <br/><br/> **Note**: Socure can quickly add support for new language requirements. For more information, contact [support@socure.com](mailto:support@socure.com). |
-| `use_case_key`   | Optional     | Deploys a customized Capture App flow on a per-transaction basis. Replace the `customer_use_case_key` value with the name of the flow you created in [RiskOS](https://help.socure.com/riskos/docs/capture-app). <br/><br/> - If this field is empty, the Capture App will use the flow marked as **Default** in RiskOS. <br/> - If the value provided is incorrect, the SDK will return an `Invalid Request` error. |
+| `language`       | Optional     | Determines the [language package](https://help.socure.com/riskos/developers/language-options) for the UI text on the Capture App.  <br/><br/> **Note**: Socure can quickly add support for new language requirements. For more information, contact [support@socure.com](mailto:support@socure.com). |
+| `use_case_key`   | Optional     | Deploys a customized Capture App flow on a per-transaction basis. Replace the `customer_use_case_key` value with the name of the flow you created in [RiskOS](https://help.socure.com/riskos/products/capture-app). <br/><br/> - If this field is empty, the Capture App will use the flow marked as **Default** in RiskOS. <br/> - If the value provided is incorrect, the SDK will return an `Invalid Request` error. |
 
->Note: We recommend including as much consumer PII in the body of the request as possible to return the most accurate results. For the complete server-to-server flow and the full `docv.config` payload for every flow type, see [DocV Integration](https://help.socure.com/riskos/docs/docv-sdk-integration) in the RiskOS documentation.
+>Note: We recommend including as much consumer PII in the body of the request as possible to return the most accurate results. For the complete server-to-server flow and the full `docv.config` payload for every flow type, see [DocV Integration](https://help.socure.com/riskos/products/docv-sdk-integration) in the RiskOS documentation.
 
 ```bash
 curl --location 'https://riskos.socure.com/api/evaluation' \
@@ -295,7 +295,7 @@ The following table lists the error values that can be returned by the `SocureDo
 
 After the consumer finishes the document capture and upload process, RiskOS resumes the paused evaluation and produces the final decision. The `.success` result from the SDK only confirms that the images were uploaded. It does not contain the verification decision. Get the results from RiskOS in one of these ways:
 
-- **Webhook (recommended)**: In RiskOS, go to **Developer Workbench > Webhooks** and subscribe to the `evaluation_completed` and `case_notes_added` events. RiskOS sends `evaluation_completed` when the evaluation finishes, and `case_notes_added` as the consumer progresses through the capture. The DocV verification results are in the `data_enrichments` array of the payload. For endpoint setup, see [Configure Webhooks in RiskOS](https://help.socure.com/riskos/docs/webhooks).
+- **Webhook (recommended)**: In RiskOS, go to **Developer Workbench > Webhooks** and subscribe to the `evaluation_completed` and `case_notes_added` events. RiskOS sends `evaluation_completed` when the evaluation finishes, and `case_notes_added` as the consumer progresses through the capture. The DocV verification results are in the `data_enrichments` array of the payload. For endpoint setup, see [Configure Webhooks in RiskOS](https://help.socure.com/riskos/developers/webhooks).
 - **GET request**: From your backend, call the [`/api/evaluation/{eval_id}`](https://help.socure.com/riskos/reference/getevaluation) endpoint with the `eval_id` that you stored in [Step 1](#call-the-evaluation-endpoint). Use this method if you cannot host a webhook endpoint, or to reconcile a missed webhook.
 
 ```bash
@@ -348,7 +348,7 @@ Both methods return the same result schema. Match the `eval_id` to the evaluatio
 }
 ```
 
-For the full payload, the `case_notes_added` progress events, and decision handling, see [Receive DocV Results](https://help.socure.com/riskos/docs/docv-receive-results) in the RiskOS documentation.
+For the full payload, the `case_notes_added` progress events, and decision handling, see [Receive DocV Results](https://help.socure.com/riskos/products/docv-receive-results) in the RiskOS documentation.
 
 ## Existing ID+ customers
 
